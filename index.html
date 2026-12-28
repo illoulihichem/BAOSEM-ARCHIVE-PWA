@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>BAOSEM Archive</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BAOSEM Archive">
+<link rel="stylesheet" href="app.css">
+<style>body{box-sizing:border-box;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}</style>
+</head>
+<body>
+
+<div id="splash" role="presentation">
+  <div class="sp-stage">
+    <svg class="sp-orbit" viewBox="0 0 400 400" aria-hidden="true">
+      <circle class="o1" cx="200" cy="200" r="188"/>
+      <circle class="o2" cx="200" cy="200" r="168"/>
+    </svg>
+    <img class="sp-logo" src="brand.webp" alt="AL ARABIA">
+  </div>
+  <div class="sp-name" dir="ltr">EURL AL ARABIA LIL ISTHITMARAT AL DAOULIA</div>
+  <div class="sp-ar" dir="rtl">العربية للاستثمارات الدولية</div>
+  <div class="sp-bar"><i></i></div>
+</div>
+
+<div id="app">
+  <header id="top">
+    <button class="brand tap" data-go="set" aria-label="AL ARABIA"><img src="brand.webp" alt=""></button>
+    <div class="titles" dir="ltr"><b>BAOSEM Archive</b><span>AL ARABIA</span></div>
+    <button id="langBtn" class="iconbtn tap"></button>
+    <button id="themeBtn" class="iconbtn tap" aria-label="Theme"></button>
+  </header>
+
+  <main>
+    <section class="view active" id="v-home">
+      <div class="hero">
+        <svg class="globe" viewBox="-110 -110 220 220" aria-hidden="true">
+          <circle r="100"/>
+          <path d="M-87 -50H87M-100 0H100M-87 50H87"/>
+          <ellipse rx="100" ry="100"><animate attributeName="rx" values="100;0;100" dur="12s" repeatCount="indefinite"/></ellipse>
+          <ellipse rx="66" ry="100"><animate attributeName="rx" values="66;100;0;66" keyTimes="0;.17;.67;1" dur="12s" repeatCount="indefinite"/></ellipse>
+          <ellipse rx="33" ry="100"><animate attributeName="rx" values="33;100;0;33" keyTimes="0;.33;.83;1" dur="12s" repeatCount="indefinite"/></ellipse>
+        </svg>
+        <p data-s="archived"></p>
+        <strong id="hTotal">0</strong>
+        <div class="hero-sub" id="hSub"></div>
+        <button class="btn primary tap" data-go="new"><svg><use href="#i-down"/></svg><span data-s="newDl"></span></button>
+      </div>
+
+      <button id="homeBusy" class="busybar tap" data-go="new" hidden><i class="spin"></i><span></span></button>
+
+      <div class="tiles">
+        <div class="tile"><svg><use href="#i-folder"/></svg><strong id="sNum">0</strong><span data-s="numbers"></span></div>
+        <div class="tile accent"><svg><use href="#i-bolt"/></svg><strong id="sDay">0</strong><span data-s="today"></span></div>
+      </div>
+
+      <div id="homeData">
+        <div class="card">
+          <div class="card-h"><h2 data-s="week"></h2><span id="weekTotal"></span></div>
+          <div id="chart" dir="ltr"></div>
+          <div class="split" id="split"></div>
+        </div>
+        <div class="sec-h"><h2 data-s="folders"></h2></div>
+        <div id="folders" class="hscroll"></div>
+        <div class="sec-h"><h2 data-s="recent"></h2><button class="link tap" data-go="docs" data-s="all"></button></div>
+        <div id="recent" class="list"></div>
+      </div>
+
+      <div id="homeEmpty" class="card steps" hidden>
+        <h2 data-s="how"></h2>
+        <ol><li><b data-s="st1"></b><span data-s="st1d"></span></li><li><b data-s="st2"></b><span data-s="st2d"></span></li><li><b data-s="st3"></b><span data-s="st3d"></span></li></ol>
+      </div>
+    </section>
+
+    <section class="view" id="v-new">
+      <h1 data-s="newDl"></h1>
+
+      <div id="progress" class="progress" hidden>
+        <div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle id="arc" cx="40" cy="40" r="34"/></svg><b id="pct"></b></div>
+        <div class="p-txt"><b id="pTitle"></b><span id="pSub"></span></div>
+      </div>
+
+      <div class="card">
+        <label class="flabel" for="n" data-s="numLabel"></label>
+        <input id="n" inputmode="text" autocomplete="off" enterkeyhint="done">
+        <div id="chips" class="chips"></div>
+        <div class="formats">
+          <label class="fmt tap"><input type="checkbox" id="pdf" checked><span class="box"><svg><use href="#i-check"/></svg></span><b>PDF</b><small data-s="pdfD"></small></label>
+          <label class="fmt tap"><input type="checkbox" id="doc" checked><span class="box"><svg><use href="#i-check"/></svg></span><b>Word</b><small data-s="docD"></small></label>
+        </div>
+        <label class="again"><input type="checkbox" id="again"><span data-s="again"></span></label>
+        <button id="startBtn" class="btn primary big tap"><svg><use href="#i-login"/></svg><span data-s="start"></span></button>
+        <button id="waBtn" class="btn ghost tap"><svg><use href="#i-send"/></svg><span data-s="wa"></span></button>
+        <button id="zipBtn" class="btn ghost tap"><svg><use href="#i-zip"/></svg><span data-s="zip"></span></button>
+        <button id="clearBtn" class="btn text tap"><svg><use href="#i-trash"/></svg><span data-s="clear"></span></button>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2 data-s="journal"></h2></div>
+        <div id="log" aria-live="polite"></div>
+      </div>
+
+      <div class="source"><img src="logo.png" alt="BAOSEM"><span data-s="source"></span></div>
+    </section>
+
+    <section class="view" id="v-docs">
+      <h1 data-s="docs"></h1>
+      <div class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off"><button id="qx" class="tap" aria-label="x" hidden><svg><use href="#i-x"/></svg></button></div>
+      <div class="filters">
+        <label class="datef tap"><svg><use href="#i-cal"/></svg><span id="dTxt"></span><input id="d" type="date"></label>
+        <button id="dx" class="iconbtn tap" hidden aria-label="x"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <div id="numFilter" class="hscroll chips"></div>
+      <div class="count" id="count"></div>
+      <div id="ls" class="list"></div>
+      <div id="more"></div>
+    </section>
+
+    <section class="view" id="v-set">
+      <h1 data-s="settings"></h1>
+      <div class="card">
+        <h2 data-s="appearance"></h2>
+        <div class="seg" id="segTheme"><button class="tap" data-v="auto" data-s="auto"></button><button class="tap" data-v="light" data-s="light"></button><button class="tap" data-v="dark" data-s="dark"></button></div>
+        <h2 data-s="language"></h2>
+        <div class="seg" id="segLang"><button class="tap" data-v="fr">Français</button><button class="tap" data-v="ar">العربية</button></div>
+      </div>
+      <div class="card rows">
+        <div class="row"><svg><use href="#i-folder"/></svg><div><b data-s="storage"></b><span dir="auto" data-s="storageD"></span></div></div>
+        <button class="row tap danger" id="clearRow"><svg><use href="#i-trash"/></svg><div><b data-s="clearH"></b><span data-s="clearD"></span></div></button>
+      </div>
+      <div class="about">
+        <img src="brand.webp" alt="AL ARABIA">
+        <b dir="ltr">EURL AL ARABIA LIL ISTHITMARAT AL DAOULIA</b>
+        <span dir="rtl">العربية للاستثمارات الدولية</span>
+        <small id="ver"></small>
+      </div>
+    </section>
+  </main>
+
+  <nav id="nav">
+    <i id="pill"></i>
+    <button class="tap on" data-go="home"><svg><use href="#i-home"/></svg><span data-s="home"></span></button>
+    <button class="tap" data-go="new"><svg><use href="#i-down"/></svg><span data-s="dl"></span></button>
+    <button class="tap" data-go="docs"><svg><use href="#i-docs"/></svg><span data-s="docs"></span></button>
+    <button class="tap" data-go="set"><svg><use href="#i-set"/></svg><span data-s="settings"></span></button>
+  </nav>
+</div>
+
+<div id="viewer" role="dialog" hidden>
+  <div class="vhead"><button id="vClose" class="iconbtn tap"><svg><use href="#i-x"/></svg></button><b id="vTitle" dir="auto"></b></div>
+  <div id="vBody"></div>
+  <button id="vOpenWith" class="btn text tap"></button>
+</div>
+<div id="scrim" hidden></div>
+<div id="sheet" role="dialog" hidden></div>
+<div id="toast" role="status"></div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-docs" viewBox="0 0 24 24"><path d="M7 3h8l5 5v13H7zM15 3v5h5M4 7v14M10 12h7M10 16h7"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 9-12h-6z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-login" viewBox="0 0 24 24"><path d="M14 4h6v16h-6M3 12h11m-4-4l4 4-4 4"/></symbol>
+  <symbol id="i-zip" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM12 3v3m0 2v2m0 2v2m-1.500 1h3v3h-3z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.500"/><circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="19" r="2.500"/><path d="M8.200 10.800l7.600-4.500M8.200 13.200l7.600 4.500"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol>
+</svg>
+<script src="bridge.js"></script>
+</body>
+</html>

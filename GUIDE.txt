@@ -1,0 +1,25 @@
+BAOSEM ARCHIVE PWA — INSTALLATION DEPUIS L'IPHONE
+
+A. Mettre en ligne (une seule fois)
+1. Dans l'app Fichiers, touchez le ZIP pour le décompresser.
+2. Dans Safari : créez un compte sur github.com, puis un dépôt PUBLIC nommé baosem.
+3. Dans le dépôt : Add file > Upload files > choose your files > sélectionnez TOUS les fichiers du dossier > Commit changes.
+4. Settings > Pages > Source : Deploy from a branch > main, / (root) > Save.
+5. Après quelques minutes, votre lien : https://VOTRE-NOM.github.io/baosem/
+
+B. Installer
+Ouvrez le lien dans Safari > Partager > Sur l'écran d'accueil.
+Utilisez ensuite toujours l'icône : ses données sont séparées de celles de Safari.
+
+C. Créer le favori BAOSEM (une seule fois)
+1. Dans l'application : Réglages > Script BAOSEM > Copier le script.
+2. Dans Safari, ajoutez n'importe quelle page aux favoris, nommez-le "Collecte".
+3. Signets > Modifier > Collecte : effacez l'adresse, collez le script, validez.
+
+D. Utiliser
+1. Télécharger > numéros > Se connecter et télécharger > Ouvrir BAOSEM.
+2. Dans SAFARI (si le lien s'ouvre dans une fenêtre intégrée, touchez l'icône Safari) : connectez-vous, puis touchez le favori Collecte. Gardez l'écran allumé.
+3. Copier pour BAOSEM Archive > revenez à l'application > Coller la collecte.
+
+Sauvegarde : Réglages > Sauvegarder les données > Enregistrer dans Fichiers (iCloud Drive), régulièrement.
+Supprimer l'icône ou effacer les données de sites supprime les documents.
