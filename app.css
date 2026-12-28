@@ -262,3 +262,4 @@ body.busy *{animation:none!important}body.busy #nav{-webkit-backdrop-filter:none
 .seg button:disabled{opacity:.4;pointer-events:none}
 .again{display:flex;align-items:center;margin:0 0 12px;font-size:13px;font-weight:700}
 .again input{width:20px;height:20px;flex:none;margin-inline-end:10px;accent-color:#e30b17}
+.acts button{flex:1 1 40%;margin:4px}

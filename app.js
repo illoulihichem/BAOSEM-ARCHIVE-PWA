@@ -7,7 +7,7 @@ search:'Rechercher : numéro, société, objet',anyDate:'Toutes les dates',every
 appearance:'Apparence',auto:'Auto',light:'Clair',dark:'Sombre',language:'Langue',storage:'Emplacement des fichiers',storageD:'Téléchargements/BAOSEM/',clearH:'Effacer l’historique',clearD:'Les fichiers restent sur le téléphone.',confirm:'Effacer l’historique ?',confirmD:'La liste des documents sera vidée. Les fichiers PDF, Word et ZIP restent sur le téléphone.',yes:'Confirmer (les fichiers restent)',no:'Annuler',cleared:'Historique effacé',
 company:'Société',number:'Numéro BAOSEM',offer:'N° d’appel d’offres',date:'Date',needNum:'Saisissez au moins un numéro BAOSEM.',needFmt:'Choisissez PDF, Word ou les deux.',oneNum:'Saisissez un seul numéro pour le ZIP.',zipping:'Préparation du ZIP…',
 again:'Refaire aussi les offres déjà téléchargées',pStart:'Connexion à BAOSEM',pStartD:'Identifiez-vous sur le site',pList:'Recherche des offres',pOffer:'Téléchargement des offres',pEnd:'Traitement terminé',pEndD:'{n} offre(s) enregistrée(s)',keep:'Gardez l’application ouverte',queue:'{n} numéro(s) en attente',running:'En cours',docsN:'{n} document(s)',last:'Dernier ajout : {d}',nothing:'Votre archive est prête à être remplie.',
-see:'Voir',openWith:'Ouvrir avec une autre application',noFile:'Fichier introuvable ou illisible.',wa:'Envoyer sur WhatsApp',waBtn:'WhatsApp',format:'Quel format voulez-vous envoyer ?',pickFmt:'Choisissez PDF ou Word.',parution:'Date de parution',dFound:'Date trouvée sur BAOSEM. Vérifiez-la.',dSaved:'Date déjà utilisée pour ce numéro.',dToday:'Date non trouvée : date d’aujourd’hui, à vérifier.',dMixed:'Dates différentes dans cette sélection : vérifiez.',message:'Message',offers:'Offres à envoyer',send1:'1 · Envoyer les fichiers ({n})',send2:'2 · Envoyer le message',waHelp:'Dans WhatsApp, choisissez le groupe puis Envoyer. Revenez ici pour envoyer le message.',noSel:'Cochez au moins une offre.',part:'1 · Envoyer les fichiers : lot {n}',close:'Fermer'},
+see:'Voir',openWith:'Ouvrir avec une autre application',noFile:'Fichier introuvable ou illisible.',wa:'Envoyer sur WhatsApp',waBtn:'WhatsApp',format:'Quel format voulez-vous envoyer ?',pickFmt:'Choisissez PDF ou Word.',parution:'Date de parution',dFound:'Date trouvée sur BAOSEM. Vérifiez-la.',dSaved:'Date déjà utilisée pour ce numéro.',dToday:'Date non trouvée : date d’aujourd’hui, à vérifier.',dMixed:'Dates différentes dans cette sélection : vérifiez.',message:'Message',offers:'Offres à envoyer',send1:'1 · Envoyer les fichiers ({n})',send2:'2 · Envoyer le message',waHelp:'Dans WhatsApp, choisissez le groupe puis Envoyer. Revenez ici pour envoyer le message.',noSel:'Cochez au moins une offre.',part:'1 · Envoyer les fichiers : lot {n}',close:'Fermer',rename:'Renommer',renameD:'Écrivez l’objet en arabe. Le titre, le nom des fichiers PDF et Word et la ligne « الموضوع » seront mis à jour. Les retouches faites à la main dans Word ne sont pas conservées.',original:'Titre d’origine',restore:'Reprendre le titre d’origine',save:'Enregistrer',renaming:'Renommage…',renOk:'Titre modifié',renPart:'Titre modifié, mais pas le texte du PDF. Retéléchargez avec « Refaire aussi ».',renKo:'Renommage impossible',needName:'Écrivez un titre.'},
 ar:{home:'الرئيسية',dl:'تحميل',docs:'الوثائق',settings:'الإعدادات',archived:'الوثائق المؤرشفة',newDl:'تحميل جديد',numbers:'الأعداد',today:'اليوم',week:'آخر 7 أيام',folders:'ملفات حسب العدد',recent:'أحدث الوثائق',all:'عرض الكل',
 how:'طريقة الاستعمال',st1:'أدخل الأرقام',st1d:'رقم واحد أو عدة أرقام باوسم.',st2:'سجّل الدخول',st2d:'في موقع باوسم، ثم اضغط «أنا متصل».',st3:'استرجع ملفاتك',st3d:'ملفات PDF و Word في التنزيلات/BAOSEM.',
 numLabel:'أرقام باوسم',numPh:'مثال: 2588، 2589',pdfD:'للقراءة والإرسال',docD:'قابل للتعديل',start:'تسجيل الدخول والتحميل',zip:'ضغط ومشاركة',clear:'مسح',journal:'السجل',noLog:'ستظهر هنا رسائل المعالجة.',source:'الإعلانات من باوسم للنشر والإشهار.',
@@ -15,7 +15,7 @@ search:'بحث: الرقم، الشركة، الموضوع',anyDate:'كل الت
 appearance:'المظهر',auto:'تلقائي',light:'فاتح',dark:'داكن',language:'اللغة',storage:'مكان الملفات',storageD:'Download/BAOSEM/',clearH:'مسح السجل',clearD:'تبقى الملفات على الهاتف.',confirm:'مسح السجل؟',confirmD:'ستُفرغ قائمة الوثائق. تبقى ملفات PDF و Word و ZIP على الهاتف.',yes:'تأكيد (تبقى الملفات)',no:'إلغاء',cleared:'تم مسح السجل',
 company:'الشركة',number:'رقم باوسم',offer:'رقم العرض',date:'التاريخ',needNum:'أدخل رقم باوسم واحداً على الأقل.',needFmt:'اختر PDF أو Word أو كليهما.',oneNum:'أدخل رقماً واحداً لملف ZIP.',zipping:'جارٍ إعداد ملف ZIP…',
 again:'إعادة إنشاء العروض المحمّلة سابقاً أيضاً',pStart:'الاتصال بباوسم',pStartD:'سجّل الدخول في الموقع',pList:'البحث عن العروض',pOffer:'تحميل العروض',pEnd:'انتهت المعالجة',pEndD:'العروض المحفوظة: {n}',keep:'أبقِ التطبيق مفتوحاً',queue:'أرقام في الانتظار: {n}',running:'قيد المعالجة',docsN:'الوثائق: {n}',last:'آخر إضافة: {d}',nothing:'أرشيفك جاهز لاستقبال الوثائق.',
-see:'عرض',openWith:'فتح بتطبيق آخر',noFile:'الملف غير موجود أو لا يمكن قراءته.',wa:'إرسال عبر واتساب',waBtn:'واتساب',format:'ما هي الصيغة التي تريد إرسالها؟',pickFmt:'اختر PDF أو Word.',parution:'تاريخ الصدور',dFound:'تاريخ وُجد في باوسم. تحقّق منه.',dSaved:'تاريخ استُعمل من قبل لهذا العدد.',dToday:'لم يُعثر على التاريخ: تاريخ اليوم، تحقّق منه.',dMixed:'تواريخ مختلفة في هذا الاختيار: تحقّق.',message:'الرسالة',offers:'العروض المراد إرسالها',send1:'1 · إرسال الملفات ({n})',send2:'2 · إرسال الرسالة',waHelp:'في واتساب اختر المجموعة ثم أرسل. ارجع إلى هنا لإرسال الرسالة.',noSel:'اختر عرضاً واحداً على الأقل.',part:'1 · إرسال الملفات: الدفعة {n}',close:'إغلاق'}};
+see:'عرض',openWith:'فتح بتطبيق آخر',noFile:'الملف غير موجود أو لا يمكن قراءته.',wa:'إرسال عبر واتساب',waBtn:'واتساب',format:'ما هي الصيغة التي تريد إرسالها؟',pickFmt:'اختر PDF أو Word.',parution:'تاريخ الصدور',dFound:'تاريخ وُجد في باوسم. تحقّق منه.',dSaved:'تاريخ استُعمل من قبل لهذا العدد.',dToday:'لم يُعثر على التاريخ: تاريخ اليوم، تحقّق منه.',dMixed:'تواريخ مختلفة في هذا الاختيار: تحقّق.',message:'الرسالة',offers:'العروض المراد إرسالها',send1:'1 · إرسال الملفات ({n})',send2:'2 · إرسال الرسالة',waHelp:'في واتساب اختر المجموعة ثم أرسل. ارجع إلى هنا لإرسال الرسالة.',noSel:'اختر عرضاً واحداً على الأقل.',part:'1 · إرسال الملفات: الدفعة {n}',close:'إغلاق',rename:'إعادة التسمية',renameD:'اكتب الموضوع بالعربية. سيتم تحديث العنوان واسم ملفي PDF و Word وسطر «الموضوع». التعديلات اليدوية في Word لا تُحفظ.',original:'العنوان الأصلي',restore:'استرجاع العنوان الأصلي',save:'حفظ',renaming:'جارٍ إعادة التسمية…',renOk:'تم تغيير العنوان',renPart:'تغيّر العنوان دون نص PDF. أعد التحميل مع خيار «إعادة إنشاء العروض».',renKo:'تعذّرت إعادة التسمية',needName:'اكتب عنواناً.'}};
 
 var $=function(id){return document.getElementById(id)};
 var all=function(q){return Array.prototype.slice.call(document.querySelectorAll(q))};
@@ -70,7 +70,8 @@ function card(h,parent){var a=el('article','doc',parent),m=el('button','main tap
  el('h3','',m,h.objet).dir='auto';el('div','soc',m,h.societe).dir='auto';
  var meta=el('div','meta',m);el('span','no',meta,'N° '+h.baosem).dir='auto';if(h.numero)el('span','',meta,h.numero).dir='auto';el('span','',meta,nice(h.date)).dir='ltr';
  var acts=el('div','acts',a);[['PDF',h.pdf,'pdf'],['Word',h.word,'word']].forEach(function(x){if(x[1])btn('',acts,'eye',L().see+' '+x[0],function(){preview(x[1],x[2],h.objet)})});
- btn('wa',acts,'send',L().waBtn,function(){sendSheet([h])})}
+ btn('wa',acts,'send',L().waBtn,function(){sendSheet([h])});
+ btn('ren',acts,'edit',L().rename,function(){renameSheet(h)})}
 var chartKey='';
 function renderChart(){var days=[],now=new Date(),i;for(i=6;i>=0;i--){var x=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);days.push({d:x,k:day(x),n:0})}
  H.forEach(function(h){days.forEach(function(x){if(h.date.indexOf(x.k)===0)x.n++})});
@@ -91,7 +92,7 @@ function renderHome(){var F=folders(),today=day(new Date());
   btn('zip',c,'zip','ZIP',function(){zip(x.num)})});
  f.scrollLeft=sl;
  var r=$('recent');r.textContent='';H.slice(0,3).forEach(function(h){card(h,r)})}
-function filtered(){var s=q.value.toLowerCase();return H.filter(function(h){return(!numSel||h.baosem===numSel)&&(h.baosem+' '+h.numero+' '+h.societe+' '+h.objet).toLowerCase().indexOf(s)>=0&&h.date.indexOf(d.value)===0})}
+function filtered(){var s=q.value.toLowerCase();return H.filter(function(h){return(!numSel||h.baosem===numSel)&&(h.baosem+' '+h.numero+' '+h.societe+' '+h.objet+' '+(h.original||'')).toLowerCase().indexOf(s)>=0&&h.date.indexOf(d.value)===0})}
 function renderDocs(){var F=folders(),nf=$('numFilter'),sl=nf.scrollLeft;
  if(numSel&&!F.some(function(x){return x.num===numSel}))numSel='';
  nf.textContent='';if(F.length>1||numSel){[{num:''}].concat(F).forEach(function(x){var c=btn('chip'+(x.num===numSel?' on':''),nf,null,x.num?'N° '+x.num:L().everyNum,function(){numSel=x.num;limit=30;renderDocs()});c.dir='auto'})}
@@ -135,10 +136,20 @@ var sheet=$('sheet'),scrim=$('scrim'),closeT;
 function openSheet(build){clearTimeout(closeT);sheet.textContent='';el('div','grip',sheet);build(sheet);sheet.hidden=scrim.hidden=false;void sheet.offsetWidth;sheet.classList.add('open');scrim.classList.add('open');sheetOpen=true}
 function closeSheet(){sheet.classList.remove('open');scrim.classList.remove('open');sheetOpen=false;closeT=setTimeout(function(){sheet.hidden=scrim.hidden=true},380)}
 function detail(h){openSheet(function(s){el('h3','',s,h.objet).dir='auto';var dl=el('dl','',s);
- [[L().company,h.societe],[L().number,h.baosem],[L().offer,h.numero],[L().date,nice(h.date)]].forEach(function(x){if(!x[1])return;var r=el('div','',dl);el('dt','',r,x[0]);el('dd','',r,x[1]).dir='auto'});
+ [[L().company,h.societe],[L().number,h.baosem],[L().offer,h.numero],[L().date,nice(h.date)],[L().original,h.original]].forEach(function(x){if(!x[1])return;var r=el('div','',dl);el('dt','',r,x[0]);el('dd','',r,x[1]).dir='auto'});
  [['PDF',h.pdf,'pdf'],['Word',h.word,'word']].forEach(function(x){if(x[1])btn('btn ghost',s,'eye',L().see+' '+x[0],function(){closeSheet();preview(x[1],x[2],h.objet)})});
  btn('btn primary',s,'send',L().wa,function(){sendSheet([h])});
+ btn('btn ghost',s,'edit',L().rename,function(){renameSheet(h)});
  [['PDF',h.pdf],['Word',h.word]].forEach(function(x){if(x[1])btn('btn text',s,'share',L().share+' '+x[0],function(){share(x[1],h.objet)})})})}
+
+/* renommage manuel (objet resté en français) */
+function renameSheet(h){openSheet(function(s){el('h3','',s,L().rename);el('p','',s,L().renameD);
+ var f=el('textarea','field',s);f.rows=3;f.dir='auto';f.value=h.objet;
+ var ok=btn('btn primary',s,'check',L().save,function(){var v=f.value.replace(/\s+/g,' ').trim();if(!v){toast(L().needName);return}if(v===h.objet){closeSheet();return}
+  ok.disabled=true;toast(L().renaming);setTimeout(function(){A.rename(h.key,v)},120)});
+ if(h.original){var o=el('p','hint',s,L().original+' : ');el('bdi','',o,h.original);btn('btn ghost',s,null,L().restore,function(){f.value=h.original})}
+ btn('btn text',s,null,L().no,closeSheet)})}
+function renamed(code){if(code)closeSheet();else{var b=sheet.querySelector('.primary');if(b)b.disabled=false}draw();toast(L()[['renKo','renOk','renPart'][code]])}
 
 /* aperçu dans l'application */
 var viewer=$('viewer'),vOpen=false;
