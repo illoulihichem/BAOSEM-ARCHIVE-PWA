@@ -118,7 +118,7 @@ function collectSheet(first){openSheet(function(s){el('h3','',s,'BAOSEM');
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&waiting)setTimeout(function(){collectSheet('')},400)});
 
 window.A={
- prefs:function(){return JSON.stringify({lang:K.lang||'fr',theme:K.theme||'auto',systemDark:matchMedia('(prefers-color-scheme: dark)').matches,version:'2.9 PWA'})},
+ prefs:function(){return JSON.stringify({lang:K.lang||'fr',theme:K.theme||'auto',systemDark:matchMedia('(prefers-color-scheme: dark)').matches,version:'2.9.1 PWA'})},
  setPref:function(k,v){K[k]=v;savePrefs()},
  chrome:function(d){var c=d?'#0a0a0c':'#f2f2f4',m=document.querySelector('meta[name=theme-color]')||document.head.appendChild(Object.assign(document.createElement('meta'),{name:'theme-color'}));m.content=c;document.documentElement.style.background=c},
  history:function(){return JSON.stringify(H)},
@@ -127,7 +127,7 @@ window.A={
  clear:function(){H.forEach(function(h){h.masque=true});saveH()},
  getDate:function(n){return K['date_'+n]||''},
  setDate:function(n,d){K['date_'+n]=d;savePrefs()},
- view:function(u){return get('files',u).then(function(f){return f?f.view:{}})},
+ view:function(u){return get('files',u).then(function(f){var v=f?f.view:{};return v.pages?{pages:v.pages.map(function(x){return x.slice(x.indexOf(',')+1)})}:v})},
  open:function(u){get('files',u).then(function(f){send({files:[new File([f.blob],f.name,{type:f.blob.type})]})})},
  share:shareOne,
  whatsapp:function(list,text){var a=JSON.parse(list);if(!a.length){location.href='https://wa.me/?text='+encodeURIComponent(text);return}
