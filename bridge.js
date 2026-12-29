@@ -118,7 +118,7 @@ function collectSheet(first){openSheet(function(s){el('h3','',s,'BAOSEM');
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&waiting)setTimeout(function(){collectSheet('')},400)});
 
 window.A={
- prefs:function(){return JSON.stringify({lang:K.lang||'fr',theme:K.theme||'auto',systemDark:matchMedia('(prefers-color-scheme: dark)').matches,version:'2.9.1 PWA'})},
+ prefs:function(){return JSON.stringify({lang:K.lang||'fr',theme:K.theme||'auto',systemDark:matchMedia('(prefers-color-scheme: dark)').matches,version:'2.9.2 PWA'})},
  setPref:function(k,v){K[k]=v;savePrefs()},
  chrome:function(d){var c=d?'#0a0a0c':'#f2f2f4',m=document.querySelector('meta[name=theme-color]')||document.head.appendChild(Object.assign(document.createElement('meta'),{name:'theme-color'}));m.content=c;document.documentElement.style.background=c},
  history:function(){return JSON.stringify(H)},

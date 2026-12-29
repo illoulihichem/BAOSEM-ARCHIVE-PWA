@@ -237,7 +237,85 @@ body.busy *{animation:none!important}body.busy #nav{-webkit-backdrop-filter:none
 .sp-bar i{display:block;height:100%;background:var(--red);transform-origin:left;animation:fill 2.1s .1s var(--ease) both}
 @keyframes fill{from{transform:scaleX(0)}}
 
-@media(max-width:359px){#top{padding:10px}.brand{width:58px;height:42px}.brand img{width:62px}.titles{margin-inline-start:8px}[dir=rtl] .titles{margin-right:8px}.titles b{font-size:14px}.iconbtn{width:38px;height:38px;margin-inline-start:6px}}
+
+/* ===== 2.9.2 : logo, design et animations ===== */
+.brand{width:50px;height:50px;border-radius:15px;background:none;box-shadow:0 8px 18px -8px rgba(227,11,23,.75)}
+.brand img{width:100%;height:100%;display:block}
+#top{position:relative;z-index:2;transition:box-shadow .3s,background .3s}
+#top.scrolled{box-shadow:0 10px 18px -16px rgba(0,0,0,.55)}
+.about{padding-top:14px}.about img{display:block;margin:0 auto 12px}
+
+/* fondu sous la barre de navigation : le contenu ne passe plus « à travers » */
+main::after{content:"";position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(transparent,var(--bg) 82%);pointer-events:none;z-index:1}
+body.typing main::after{display:none}
+#nav{background:var(--surface)}
+#nav button.on svg{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{35%{transform:translateY(-5px) scale(1.2)}}
+
+/* carte principale : reflet qui passe */
+.hero::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);transform:translateX(-130%) skewX(-18deg);animation:sheen 7s 1.2s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%{transform:translateX(-130%) skewX(-18deg)}28%,100%{transform:translateX(330%) skewX(-18deg)}}
+.hero .primary svg{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateY(3px)}90%{transform:translateY(-1px)}}
+
+.tile{position:relative;overflow:hidden}
+.tile>svg{width:38px;height:38px;padding:8px;border-radius:12px;background:rgba(227,11,23,.1)}
+
+.col i{animation:grow .8s cubic-bezier(.3,1.35,.5,1) calc(var(--i,0)*60ms) backwards}
+
+/* documents */
+.acts{flex-wrap:nowrap}
+.acts button{flex:1 1 0;min-width:0;margin:0 4px}
+.acts button.wa{flex-grow:1.5;background:rgba(23,160,90,.12);color:#0f7a43}
+[data-theme=dark] .acts button.wa{color:#4ddc91}
+.acts button.ren{flex:0 0 46px}
+.acts button.ren svg{margin:0}
+.view.enter .list>.doc{animation:rise .55s var(--ease) backwards}
+.view.enter .list>.doc:nth-child(2){animation-delay:70ms}.view.enter .list>.doc:nth-child(3){animation-delay:140ms}.view.enter .list>.doc:nth-child(n+4){animation-delay:200ms}
+.view.enter .hscroll>.folder{animation:pop .45s cubic-bezier(.3,1.4,.5,1) backwards}
+.view.enter .hscroll>.folder:nth-child(2){animation-delay:90ms}
+
+/* boutons secondaires côte à côte */
+.duo{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;margin-top:10px}
+.duo>.btn{margin:0}
+.duo>#waBtn,.duo>#zipBtn{flex-direction:column;padding:12px 8px;font-size:12.5px;line-height:1.35}
+.duo>#waBtn svg,.duo>#zipBtn svg{margin:0 0 6px}
+.duo>:not(#waBtn):not(#zipBtn){grid-column:1/-1}
+
+.fmt:has(input:checked){border-color:var(--red);background:rgba(227,11,23,.05)}
+.fmt input:checked+.box svg{animation:pop .35s cubic-bezier(.3,1.7,.5,1)}
+#sheet{transition:transform .45s cubic-bezier(.25,1.08,.4,1);box-shadow:0 40px 0 0 var(--surface)}
+.empty svg{animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+
+/* changement de thème en cercle */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:reveal .65s var(--ease)}
+@keyframes reveal{from{clip-path:circle(0 at var(--tx,90%) var(--ty,35px))}to{clip-path:circle(150% at var(--tx,90%) var(--ty,35px))}}
+
+/* écran d'ouverture : le logo se construit */
+.sp-logo{width:92%;height:auto;mix-blend-mode:normal;animation:none;overflow:visible}
+.sp-logo .lg-top,.sp-logo .lg-bot,.sp-logo .lg-glow{transform-box:view-box;transform-origin:500px 362px}
+.sp-logo .lg-glow{animation:glow 2.3s ease-out both}
+.sp-logo .lg-top{animation:fromTop .75s cubic-bezier(.3,1.3,.5,1) both}
+.sp-logo .lg-bot{animation:fromBot .75s cubic-bezier(.3,1.3,.5,1) both}
+.sp-logo .lt{animation:letter .5s calc(.35s + var(--i)*55ms) cubic-bezier(.3,1.5,.5,1) both}
+.sp-logo .lg-swoosh{animation:swoosh .55s .9s var(--ease) both}
+.sp-logo .lg-fly{animation:fly .65s 1.05s var(--ease) both}
+.sp-logo .lg-al,.sp-logo .lg-ar{transform-box:view-box;transform-origin:500px 362px;animation:spinL .7s .8s var(--ease) both}
+.sp-logo .lg-ar{animation-name:spinR}
+.sp-logo .lg-sub{animation:fade .6s 1.25s both}
+@keyframes glow{from{opacity:0;transform:scale(.5)}}
+@keyframes fromTop{from{opacity:0;transform:translateY(-90px) scale(.8)}}
+@keyframes fromBot{from{opacity:0;transform:translateY(90px) scale(.8)}}
+@keyframes letter{from{opacity:0;transform:translateY(36px)}}
+@keyframes swoosh{from{opacity:0;transform:translate(-90px,110px)}}
+@keyframes fly{from{opacity:0;transform:translate(-130px,70px)}}
+@keyframes spinL{from{opacity:0;transform:rotate(-42deg)}}
+@keyframes spinR{from{opacity:0;transform:rotate(42deg)}}
+@keyframes fade{from{opacity:0}}
+
+@media(max-width:359px){#top{padding:10px}.brand{width:42px;height:42px}.titles{margin-inline-start:8px}[dir=rtl] .titles{margin-right:8px}.titles b{font-size:14px}.iconbtn{width:38px;height:38px;margin-inline-start:6px}}
 @media(max-height:620px){.sp-stage{width:60vh;height:60vh}.sp-bar{margin-top:14px}}
 @media(min-width:700px){.view{padding-left:calc(50% - 320px);padding-right:calc(50% - 320px)}#nav{left:calc(50% - 320px);right:calc(50% - 320px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}}
@@ -263,3 +341,9 @@ body.busy *{animation:none!important}body.busy #nav{-webkit-backdrop-filter:none
 .again{display:flex;align-items:center;margin:0 0 12px;font-size:13px;font-weight:700}
 .again input{width:20px;height:20px;flex:none;margin-inline-end:10px;accent-color:#e30b17}
 .acts button{flex:1 1 40%;margin:4px}
+.doc .acts{flex-wrap:nowrap;padding:0 10px 14px}
+.doc .acts button{flex:1 1 0;min-width:0;margin:0 4px}
+.doc .acts button.wa{flex-grow:1.5}
+.doc .acts button.ren{flex:0 0 44px}
+.doc .acts button.ren svg{margin:0}
+@media(max-width:359px){.doc .acts button svg{display:none}.doc .acts button.ren svg{display:block}}
