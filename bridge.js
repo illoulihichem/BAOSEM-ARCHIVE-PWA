@@ -54,8 +54,8 @@ async function makeDocx(lines,logo){var R='http://schemas.openxmlformats.org/off
 async function importData(text){var data;try{data=JSON.parse(text);if(!data.baosemArchive)throw 0}catch(e){say('ERREUR : le presse-papiers ne contient pas de collecte BAOSEM.');return}
  var made=0,i=0,num='';before={};H.forEach(function(h){before[h.key]=1});
  for(var o of data.items){num=o.num;i++;prog('offer',num,i,data.items.length,0,made);try{
-  if(!arabe(o.objet,o.texte)){say('Ignorée (pas en arabe)');continue}
-  var old=H.findIndex(function(h){return h.key===o.key});if(old>=0&&!redo){say('Doublon ignoré');continue}
+  if(!arabe(o.objet,o.texte))continue;
+  var old=H.findIndex(function(h){return h.key===o.key});if(old>=0&&!redo)continue;
   var source=o.objet;if(K['ren_'+o.key])o.objet=K['ren_'+o.key];
   var name=title(o.objet),lines=layout(o),d=new Date(),e={key:o.key,baosem:num,societe:o.societe,objet:o.objet,numero:o.numero,parution:o.parution,date:day(d)+' '+d.toTimeString().slice(0,5)},id=o.key+'-'+Date.now();
   if(pdf){var src={lines:lines,logo:o.logo};var pg=await makePages(lines,o.logo);e.pdf='pdf:'+id;await put('files',e.pdf,{name:name+'.pdf',blob:makePdf(pg),view:{pages:pg},src:src})}
@@ -63,7 +63,8 @@ async function importData(text){var data;try{data=JSON.parse(text);if(!data.baos
   if(o.objet!==source)e.original=source;if(old>=0)H.splice(old,1);H.push(e);await saveH();made++;say('OK : '+name+(o.logo?'':' (sans logo)'))}catch(err){say('ERREUR : '+err)}}
  say('Terminé : '+made+' offre(s).');prog('end',num,0,0,0,made);draw()}
 
-function arabe(objet,texte){return/[\u0600-\u06FF]/.test(objet)||(texte.match(/[\u0620-\u064A\u0671-\u06D3]/g)||[]).length>(texte.match(/[A-Za-z\u00C0-\u024F]/g)||[]).length}
+function arabes(s){return(s.normalize('NFKC').match(/[\u0621-\u064A\u0671-\u06D3]/g)||[]).length}
+function arabe(objet,texte){return arabes(objet)>0||arabes(texte)>=100}
 /* document téléchargé avant cette version : relu depuis le Word enregistré */
 function fromView(v){if(!v||!v.paras)return null;return{logo:v.logo,lines:v.paras.map(function(p,i){var t=p.t.replace(/[\u202A-\u202E]/g,'');return[/^(الموضوع|رقم العرض)/.test(t)?'H':/^ـ+$/.test(t)?'S':p.c?'T':i===v.paras.length-1&&/^[\d ]+$/.test(t)?'R':'B',t]})}}
 async function rename(key,name){try{var e=H.find(function(h){return h.key===key});name=name.replace(/\s+/g,' ').trim();if(!e||!name)return 0;
@@ -90,11 +91,19 @@ async function collector(){
  var box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#fff;color:#000;font:18px sans-serif;padding:60px 20px;text-align:center';document.body.appendChild(box);
  var fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:-2000px;width:1000px;height:1400px';document.body.appendChild(fr);
  var wait=function(ms){return new Promise(function(y){setTimeout(y,ms)})},items=[],errors=0;
+ async function sha(s){var h=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(s));return Array.from(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,'0')}).join('').slice(0,12)}
  async function load(u){await new Promise(function(y){fr.onload=y;fr.src=u;setTimeout(y,20000)});await wait(1500);X.D=fr.contentDocument;X.U=fr.contentWindow.location.href}
  for(var num of nums){var url=location.origin+'/abonne/index/all?baosem='+num+'&Type%5B%5D=93&nature%5B%5D=1',seen={},todo=[];
   try{while(url&&!seen[url]){seen[url]=1;box.textContent='N° '+num+' : recherche…';await load(url);if(/login|index\/last/.test(X.U))throw new Error('Connectez-vous à BAOSEM puis relancez.');var r=X.list();todo=todo.concat(r.o);url=r.next;await wait(2500)}
-   for(var i=0;i<todo.length;i++){box.textContent='N° '+num+' : offre '+(i+1)+' / '+todo.length;var o=null;for(var t=0;t<3&&!o;t++){await load(todo[i][1]);o=X.offer();if(!o)await wait(5000)}
-    if(!o){errors++;continue}var h=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(todo[i][0]));o.key=Array.from(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,'0')}).join('').slice(0,12);o.num=num;o.parution=todo[i][2];items.push(o);await wait(2500)}
+   /* clé de chaque ligne ; deux annonces différentes peuvent avoir une ligne identique */
+   var links={},file=[];for(var r_ of todo){var key=await sha(r_[0]);if(links[key]&&links[key]!==r_[1])key=await sha(r_[0]+r_[1]);else if(links[key])continue;links[key]=r_[1];r_.key=key;file.push(r_)}
+   /* d'abord les lignes à objet arabe ; les autres seulement si aucune version arabe de la même annonce n'est trouvée */
+   var ar=file.filter(function(t){return t[4]==='ar'}),autres=file.filter(function(t){return t[4]!=='ar'}).reverse(),vus={},faits={},n=0,total=ar.length;
+   ar.forEach(function(t){vus[t[3]]=1});autres.forEach(function(t){if(!t[3]||!vus[t[3]]){total++;vus[t[3]]=1}});
+   for(var row of ar.concat(autres)){if(row[4]!=='ar'&&row[3]&&faits[row[3]])continue;n++;box.textContent='N° '+num+' : offre '+n+' / '+Math.max(n,total);
+    var o=null,bon=false;for(var t=0;t<3&&!bon;t++){await load(row[1]);o=X.offer();if(!o){await wait(5000);continue}bon=X.AR(o.objet)>0||X.AR(o.texte)>=100;if(!bon&&o.texte.length>=600)break}
+    if(!o){errors++;continue}if(!bon){if(o.image)errors++;continue}
+    faits[row[3]]=1;o.key=row.key;o.num=num;o.parution=row[2];items.push(o);await wait(2500)}
   }catch(e){alert('N° '+num+' : '+e.message)}}
  fr.remove();box.textContent=items.length+' offre(s) collectée(s)'+(errors?', '+errors+' en échec':'')+'. ';
  function button(label,fn){var b=document.createElement('button');b.textContent=label;b.style.cssText='display:block;width:100%;margin-top:20px;padding:18px;font-size:18px';b.onclick=fn;box.appendChild(b)}
@@ -118,7 +127,7 @@ function collectSheet(first){openSheet(function(s){el('h3','',s,'BAOSEM');
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&waiting)setTimeout(function(){collectSheet('')},400)});
 
 window.A={
- prefs:function(){return JSON.stringify({lang:K.lang||'fr',theme:K.theme||'auto',systemDark:matchMedia('(prefers-color-scheme: dark)').matches,version:'2.9.2 PWA'})},
+ prefs:function(){return JSON.stringify({lang:K.lang||'fr',theme:K.theme||'auto',systemDark:matchMedia('(prefers-color-scheme: dark)').matches,version:'3.3 PWA'})},
  setPref:function(k,v){K[k]=v;savePrefs()},
  chrome:function(d){var c=d?'#0a0a0c':'#f2f2f4',m=document.querySelector('meta[name=theme-color]')||document.head.appendChild(Object.assign(document.createElement('meta'),{name:'theme-color'}));m.content=c;document.documentElement.style.background=c},
  history:function(){return JSON.stringify(H)},
